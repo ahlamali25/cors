@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CORS</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      text-align: center;
+      padding: 40px;
+    }
+    h1 {
+      color: #333;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    pre {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      width: 80%;
+      margin: 20px auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+<h1>💻 CORS </h1>
+
+
+  <p>اختبر الطلبات من الفرونت إلى الباك إند مع CORS</p>
+  <button onclick="simpleGet()">🔹 Simple GET Request</button>
+  <button onclick="preflightPost()">🔸 Preflight POST Request</button>
+  <pre id="result">result</pre>
+
+  <script>
+    const apiURL = "http://localhost/cors/backend.php";
+
+
+    function display(data) {
+      document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+    }
+
+    function simpleGet() {
+      fetch(apiURL)
+        .then(res => res.json())
+        .then(display)
+        .catch(err => display({ error: err.toString() }));
+    }
+
+    function preflightPost() {
+      fetch(apiURL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Custom-Header': 'my-custom-value'
+        },
+        body: JSON.stringify({ message: "Hello from frontend POST" })
+      })
+      .then(res => res.json())
+      .then(display)
+      .catch(err => display({ error: err.toString() }));
+    }
+  </script>
+</body>
+</html>
